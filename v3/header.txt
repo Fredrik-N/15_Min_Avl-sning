@@ -1,0 +1,85 @@
+subscription_value v3 -- config f0.5_P10_1h_all_selected_psub40_allhours
+F_SHARE=0.5  PERCENTILE=P10  BLOCK_H=1  DAYS=all  POOL=selected (16 sites)  P_SUB=40 SEK/kW per month
+L_MODE=all_hours  TOP_N=10  CONSTRAINT_SOURCE=SE4_esett_2025  POOL_TIME=cet
+
+Sources
+  RQ1 pool: offerable_flex_out\pool_hourly.csv (file date 2026-11-29 14:49); sites: Site A, Site B, Site C, Site D, Site E, Site F, Site H, Site I, Site J, Site L, Site M, Site N, Site O, Site P, Site Q, Site R
+  Base load of the RQ1 run: base_period ['month']; base_hours ['22-05']; PV sites ['C', 'D', 'F', 'H', 'I', 'M', 'O', 'P', 'R']
+  SE4: eSett Oy, open data, consumption SE4, 2025; file C:/Users/fredrik.norberg/OneDrive - Öresundskraft AB/Dokument/neS/Export-2026-11-26T11_50_30.csv
+
+Time zone and data
+  SE4 time stamps read from the UTC column and converted to Europe/Stockholm; first local hour 2025-01-01 00:00:00+01:00 (UTC 2024-12-31 23:00:00+00:00), last 2025-12-31 23:00:00+01:00 (UTC 2025-12-31 22:00:00+00:00).
+  Row intervals seen (min): [15]; energy summed per hour -> mean MW.
+  DST changes at: 2025-03-30, 2025-10-26. Pool clock cet: the repeated autumn hour is averaged; the missing spring hour has no SE4 value.
+  Gaps: 0 local hours missing or partial (not filled); 0 duplicate time stamps.
+  Hours with both pool and SE4: 8760.
+
+Clock check (clock_check.py)
+  Clock check (2025; DST days 2025-03-30 and 2025-10-26)
+  Meter time column: 'Tidspunkt (CET)'
+  DST-day test, sites per verdict: {'fixed clock (CET or UTC)': 18}
+  Solar-noon test (PV sites, June), sites per clock: {'summer time': 8, 'CET all year': 3}
+  Conclusion: not unanimous -- inspect clock_check.csv (['CET all year', 'fixed clock (CET or UTC)', 'summer time'])
+  eSett Export-2026-11-26T11_50_30.csv: local column -> summer time (local wall clock); UTC column duplicates 0, first stamp 2024-12-31 23:00:00; subscription_value.py reads the UTC column, so eSett needs no assumption.
+  POOL_TIME used here: cet
+
+Base load
+  reducible_power_out/base_hours_summary.txt not found -- rerun reducible_power.py
+
+Result
+  Annual gross value: 197,117 SEK; L_m mean 410.7, min 290.4, max 535.9 kW (all_hours).
+  L_MODE x TOP_N (annual value / net at H_a=4 h, 3 300 SEK/MWh):
+    all_hours: 197,117 / 132,069 SEK
+    top_se4_hours, N=5: 480,670 / 322,049 SEK
+    top_se4_hours, N=10: 438,109 / 293,533 SEK
+    top_se4_hours, N=20: 402,289 / 269,534 SEK
+  Heatmap colour scale 0-200 kW; highest median cell 1488 kW (above the scale: shown as the top colour)
+  Risk figure: break-even share of months with a failed delivery = 40 / 80 = 0.50.
+  Activated hours counted as full hours at L_m (cautious).
+  v2 outputs moved to subscription_value_out\archive\v2: 9 file(s)
+
+Site contribution (leave-one-out)
+  No minimum per site: all 16 sites of POOL='selected' are in the pool (Site A, Site B, Site C, Site D, Site E, Site F, Site H, Site I, Site J, Site L, Site M, Site N, Site O, Site P, Site Q, Site R).
+  Contribution = pool P10 minus pool P10 without the site, per month, over the same hours (those where every pool site has a value); L_MODE all_hours in the table, both modes in the CSV.
+  Percentiles are not additive: the contributions do not sum to the pool's level.
+  Mean contribution over the months (kW): Site E 203.9, Site D 76.0, Site A 71.9, Site B 24.7, Site J 22.2, Site F 17.8, Site O 8.7, Site I 8.3, Site N 8.0, Site C 6.0, Site L 4.6, Site H 4.5, Site Q 3.4, Site R 2.7, Site P 2.3, Site M 1.4
+
+Rebound (estimated, not observed)
+  Call-off at each of the month's TOP_N=10 highest SE4 hours (pool clock, DAYS=all): the pool is reduced by its firm level L_m (L_MODE all_hours) for D=1 h.
+  Energy to catch up E = L_m x D x (1 + ALPHA), ALPHA=0.1 (extra energy to cool back down).
+  Headroom in each hour after the call-off = max(0, P_MAX_m - pool load), P_MAX_m = P99 of the pool's hourly load (the actual load, not the flexibility) in the call-off's month.
+  Recovery order: E filled into the following hours one by one from the first hour after the call-off, each up to its headroom; recovery time = hours until E is caught up; not within 6 h = not recovered. An hour with no load value gives no headroom.
+  Collision: a recovery hour (one that takes up energy) is itself one of the highest SE4 hours (the month's top set; a recovery hour past the month's end is checked against the next month's set).
+  Each call-off is evaluated on its own (call-offs on the same day are not combined).
+  Year (D=1, ALPHA=0.1): 120 call-offs; median recovery 1 h, max 4 h; collide 57 %; not recovered 0 %. Events: rebound_events_f0.5_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+  Sensitivity D x ALPHA (median / max recovery h, collide %, not recovered %):
+    D=1, ALPHA=0: 1 / 4 h, 57 %, 0 %
+    D=1, ALPHA=0.1: 1 / 4 h, 57 %, 0 %
+    D=1, ALPHA=0.2: 1 / 5 h, 57 %, 0 %
+    D=2, ALPHA=0: 1 / 5 h, 30 %, 1 %
+    D=2, ALPHA=0.1: 1 / 5 h, 31 %, 1 %
+    D=2, ALPHA=0.2: 1 / 5 h, 31 %, 1 %
+
+Limitations
+  - SE4 is a proxy for timing; Öresundskraft's own peak hours may differ.
+  - One year (2025).
+  - eSett consumption includes estimated unmetered production, so sunny summer hours are partly estimated.
+  - In June-August SE4's highest hours fall at midday, when the solar panels lower the sites' net load; the flexibility in those hours is therefore a lower bound.
+  - With TOP_N = 10, the P10 over the top hours rests on 10 values per month.
+  - Rebound is estimated, not observed: the result depends on ALPHA and on the headroom rule, and shows whether there is room to catch up without a new peak, not how the plants actually behave.
+
+Checks:
+  [ok] L_m >= 0 for every month
+  [ok] annual value = sum of monthly values
+  [ok] net at H_a = 0 and H_r = 0 equals the gross value
+  [ok] break-even at P_SUB = 40: 12.1 h at 3 300 and 4.0 h at 10 000 SEK/MWh
+  [ok] no reference to the area grid series in the v3 code or outputs
+  [ok] v2 reproduced with L_MODE = all_hours (v2 engine, same RQ1 output)
+  [ok] v2 reproduced against the archived v2 file value_monthly_f0.5_P10_1h_all_selected_psub40.csv (may differ only if the RQ1 run changed since)
+  [ok] SE4: 8760 of 8760 local hours of 2025 have data
+  [ok] top SE4 hours fall in their own month after the time-zone conversion (0 wrong)
+  [ok] POOL_TIME = 'cet' agrees with clock_check.py (not run = not checked)
+  [ok] sites named only 'Site X'
+  [ok] same pool as the RQ1 tables: the sum of the site series rebuilt from reducible_power_out\reducible_power.csv equals pool hour by hour (max difference 0.000 kW)
+  [ok] dark-hour base for all sites (reducible_power.csv)
+  [ok] rebound: recovered energy equals E for every recovered call-off

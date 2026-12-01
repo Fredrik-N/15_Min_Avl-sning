@@ -1,0 +1,11 @@
+﻿kind;assumption;breakeven;unit;P_SUB;saving_SEK_per_MW_month
+activation only;1000 SEK/MWh;40,0;activated hours per month;40,0;40000,0
+activation only;3300 SEK/MWh;12,12;activated hours per month;40,0;40000,0
+activation only;5000 SEK/MWh;8,0;activated hours per month;40,0;40000,0
+activation only;10000 SEK/MWh;4,0;activated hours per month;40,0;40000,0
+activation only;16000 SEK/MWh;2,5;activated hours per month;40,0;40000,0
+availability only;10 h reserved per month;4000,0;SEK per MW and hour;40,0;40000,0
+availability only;20 h reserved per month;2000,0;SEK per MW and hour;40,0;40000,0
+availability only;60 h reserved per month;666,7;SEK per MW and hour;40,0;40000,0
+availability only;120 h reserved per month;333,3;SEK per MW and hour;40,0;40000,0
+availability only;730 h reserved per month;54,8;SEK per MW and hour;40,0;40000,0

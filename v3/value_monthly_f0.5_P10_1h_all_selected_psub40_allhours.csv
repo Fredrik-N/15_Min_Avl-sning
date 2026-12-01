@@ -1,0 +1,14 @@
+﻿month;n_hours;L_kW;V_SEK;L_mean_kW;L_min_kW;L_max_kW;F_SHARE;PERCENTILE;BLOCK_H;DAYS;POOL;P_SUB;L_MODE;TOP_N;CONSTRAINT_SOURCE
+Jan;744;470,37;18815,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Feb;672;373,81;14953,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Mar;744;338,53;13541,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Apr;720;290,43;11617,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+May;744;351,06;14042,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Jun;720;403,94;16158,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Jul;744;535,95;21438,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Aug;744;443,62;17745,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Sep;720;446,36;17854,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Oct;744;422,31;16893,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Nov;720;426,76;17071,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Dec;744;424,79;16992,0;;;;0,5;P10;1;all;selected;40,0;all_hours;10;
+Year;8760;;197117,0;410,66;290,43;535,95;0,5;P10;1;all;selected;40,0;all_hours;10;
