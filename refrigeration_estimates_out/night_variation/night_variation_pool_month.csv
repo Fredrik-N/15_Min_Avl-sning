@@ -1,0 +1,14 @@
+﻿site;month;month_no;median_within_night_P90_P10_kW;median_within_night_P50_P5_kW;month_wide_P90_P10_kW;nights_used;nights_dropped;nights_dropped_gap;nights_dropped_zero;mean_total_load_kW;night_base_kW;night_base_note
+Pool (16 sites);Jan;1;433,034;250,339;1014,869;31;0;0;0;6384,447;4641,396;sum of the sites' night bases
+Pool (16 sites);Feb;2;386,937;219,708;1043,143;28;0;0;0;6336,992;4888,922;sum of the sites' night bases
+Pool (16 sites);Mar;3;424,972;241,091;1101,888;31;0;0;0;5762,96;4795,71;sum of the sites' night bases
+Pool (16 sites);Apr;4;604,732;291,399;1203,571;30;0;0;0;5602,68;4996,368;sum of the sites' night bases
+Pool (16 sites);May;5;460,043;237,156;1342,463;31;0;0;0;5511,773;4992,982;sum of the sites' night bases
+Pool (16 sites);Jun;6;511,853;285,871;1394,34;30;0;0;0;5747,114;5076,496;sum of the sites' night bases
+Pool (16 sites);Jul;7;598,871;408,047;1594,702;31;0;0;0;6419,015;5365,122;sum of the sites' night bases
+Pool (16 sites);Aug;8;711,296;317,652;1500,674;31;0;0;0;6291,809;5339,588;sum of the sites' night bases
+Pool (16 sites);Sep;9;741,005;330,09;1569,657;30;0;0;0;6603,821;5238,055;sum of the sites' night bases
+Pool (16 sites);Oct;10;706,414;358,308;1237,036;31;0;0;0;6562,161;4951,732;sum of the sites' night bases
+Pool (16 sites);Nov;11;537,044;288,472;1230,535;30;0;0;0;6562,048;4859,728;sum of the sites' night bases
+Pool (16 sites);Dec;12;505,97;303,988;1235,477;30;1;0;0;6586,758;4844,355;sum of the sites' night bases
+Pool (16 sites);year;0;542,122;282,605;1485,298;364;1;0;0;6197,239;4999,204;sum of the sites' night bases

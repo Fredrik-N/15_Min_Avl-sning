@@ -1,0 +1,76 @@
+refrigeration_night_variation.py -- method 2 (night-time variation), 2026-12-01
+
+Config
+  sites: Site A, Site B, Site C, Site D, Site E, Site F, Site H, Site I, Site J, Site L, Site M, Site N, Site O, Site P, Site Q, Site R
+  night hours [22, 23, 0, 1, 2, 3, 4] CET (22:00-05:00, as the RQ1 night base); 15-minute values; a night is labelled by its evening date (22:00 on day d to 05:00 on d+1) and belongs to that date's month
+  dropped: nights with more than 4 missing quarter-hours (> 1 h) or with any quarter-hour <= 0
+  per night: P90 - P10 (within-night spread) and P50 - P5 (level above the minimum);
+  per month: median over the kept nights; month-wide P90 - P10 over all night quarter-hours of the kept
+  nights of the month. Pool: the same on the pool series (sum of the sites' 15-minute load, only
+  quarter-hours where every site has a value), not a sum of site percentiles.
+
+Site data
+  the same cleaned 15-minute series as the RQ1 run: lpc_11.load_net_series + gross_series (gross where a
+  generation file exists, else net); night base = lpc_11.monthly_base_load, as in reducible_power.py.
+  Site D: Site D.xlsx (net)
+  Site A: Site A.xlsx (net)
+  Site F: Site F.xlsx (net)
+  Site I: Site I.xlsx (net)
+  Site C: Site C.xlsx (net)
+  Site P: Site P.xlsx (net)
+  Site Q: Site Q.xlsx (net)
+  Site L: Site L.xlsx (net)
+  Site B: Site B.xlsx (net)
+  Site E: Site E.xlsx (net)
+  Site H: Site H.xlsx (net)
+  Site J: Site J.xlsx (net)
+  Site M: Site M.xlsx (net)
+  Site N: Site N.xlsx (net)
+  Site O: Site O.xlsx (net)
+  Site R: Site R.xlsx (net)
+  Time stamps: CET all year (UTC+1, no summer time), confirmed by Öresundskraft.
+
+Nights used and dropped
+  Site A: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site B: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site C: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site D: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site E: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site F: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site H: 344 nights used, dropped 0 (gap > 1 h) + 20 (zero values); 1 not complete in the data (the last evening of the year)
+  Site I: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site J: 363 nights used, dropped 0 (gap > 1 h) + 1 (zero values); 1 not complete in the data (the last evening of the year)
+  Site L: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site M: 362 nights used, dropped 0 (gap > 1 h) + 2 (zero values); 1 not complete in the data (the last evening of the year)
+  Site N: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site O: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site P: 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+  Site Q: 363 nights used, dropped 0 (gap > 1 h) + 1 (zero values); 1 not complete in the data (the last evening of the year)
+  Site R: 348 nights used, dropped 0 (gap > 1 h) + 16 (zero values); 1 not complete in the data (the last evening of the year)
+  Pool (16 sites): 364 nights used, dropped 0 (gap > 1 h) + 0 (zero values); 1 not complete in the data (the last evening of the year)
+
+Result
+  Pool, year: median within-night spread P90-P10 542 kW, P50-P5 283 kW, month-wide P90-P10 1485 kW; mean total load 6197 kW
+  Example nights (fig_night_examples): Site E 2025-01-15; Site E 2025-07-15; Site I 2025-01-15; Site I 2025-07-15; Site R 2025-01-15; Site R 2025-07-15
+
+Interpretation
+  - A LOWER BOUND for controllable compressor power: it misses compressors that run continuously at part
+    load, and 15-minute means smooth out cycles shorter than 15 minutes.
+  - The median of the within-night spreads separates compressor cycling from slower night-to-night drift
+    such as weather; the month-wide spread includes that drift and is larger.
+  - In May-August the hour 04:00-05:00 may have a little solar production at the solar sites; the
+    hours are kept as 22:00-05:00 for consistency with the RQ1 base.
+
+Limitations
+  - One year (2025).
+  - Both methods give lower bounds for refrigeration; neither can say how much of the
+    temperature-independent base is refrigeration. That is what RQ2 addresses.
+  - For the solar sites, only the night-based results (method 1 main fit, method 2) are unaffected by
+    solar production.
+
+Checks
+  [ok] all 16 sites found (16: Site A, Site B, Site C, Site D, Site E, Site F, Site H, Site I, Site J, Site L, Site M, Site N, Site O, Site P, Site Q, Site R)
+  [ok] month-wide night P5 (recomputed here) equals the RQ1 night base for every site and month (max difference 0.0000 kW)
+  [ok] same series as the RQ1 run: night base equals reducible_power.csv base_load_kw (max difference 0.005 kW)
+  [ok] sites named only 'Site X'
+  [ok] every site keeps at least one night

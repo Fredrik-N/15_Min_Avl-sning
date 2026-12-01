@@ -1,0 +1,87 @@
+refrigeration_changepoint.py -- method 1 (change-point model), 2026-12-01
+
+Config
+  sites: Site A, Site B, Site C, Site D, Site E, Site F, Site H, Site I, Site J, Site L, Site M, Site N, Site O, Site P, Site Q, Site R; solar sites (no daily check fit): Site C, Site D, Site F, Site H, Site I, Site M, Site O, Site P, Site R
+  night hours [22, 23, 0, 1, 2, 3, 4] CET (22:00-05:00, as the RQ1 night base [22, 23, 0, 1, 2, 3, 4]); a night is labelled by its evening date and needs all 7 hours of load and weather
+  model P = b0 + b1*max(0, X - Xb); Xb grid temperature 0-20 degC step 0.5; enthalpy 8.5-54 kJ/kg step 0.5 (enthalpy at 0 and 20 degC at the median night RH 91 %); a candidate needs 10 points above it
+  significance: Newey-West (HAC) p-value of b1, lag 7, alpha 0.05; OLS p-value reported beside it. Both conditional on the chosen Xb (somewhat optimistic).
+
+Site data
+  the same cleaned 15-minute series as the RQ1 run: lpc_11.load_net_series + gross_series (gross where a
+  generation file exists, else net), hourly means by lpc_11.hourly_mean; night base = lpc_11.monthly_base_load
+  (P5 of the quarter-hours in hours [22, 23, 0, 1, 2, 3, 4], exporting quarter-hours left out), as in reducible_power.py.
+  Site D: Site D.xlsx (net)
+  Site A: Site A.xlsx (net)
+  Site F: Site F.xlsx (net)
+  Site I: Site I.xlsx (net)
+  Site C: Site C.xlsx (net)
+  Site P: Site P.xlsx (net)
+  Site Q: Site Q.xlsx (net)
+  Site L: Site L.xlsx (net)
+  Site B: Site B.xlsx (net)
+  Site E: Site E.xlsx (net)
+  Site H: Site H.xlsx (net)
+  Site J: Site J.xlsx (net)
+  Site M: Site M.xlsx (net)
+  Site N: Site N.xlsx (net)
+  Site O: Site O.xlsx (net)
+  Site R: Site R.xlsx (net)
+  Time stamps: CET all year (UTC+1, no summer time), confirmed by Öresundskraft.
+
+Weather (SMHI open data, hourly)
+  temperature: ? (id ?), Lufttemperatur -- smhi-opendata_1_62040_202501_202512.csv
+  humidity:    Helsingborg A (id 62040), Relativ Luftfuktighet -- smhi-opendata_6_62040_20261201_131606.csv
+  SMHI time stamps are UTC; converted to CET by adding 1 hour all year (no summer time), to match the meters.
+  missing hours in 2025 (CET): temperature 1 (interpolated 0), humidity 0 (interpolated 0); gaps of at most 3 h interpolated linearly, longer gaps left out.
+  longer gaps left out: temperature none; humidity none
+  duplicate time stamps dropped: temperature 0, humidity 0
+  enthalpy h = 1.006 T + w (2501 + 1.86 T) kJ/kg dry air, w from RH and Magnus saturation pressure at 1013.25 hPa
+  Spot check (one night, CET):
+    night of 2025-01-15 (evening date): CET hours 2025-01-15 22:00 .. 2025-01-16 04:00
+    Site A hourly load present for 7 of 7 of these hours
+    weather at 2025-01-15 22:00 CET = SMHI 2025-01-15 21:00 UTC: 2.4 degC
+    weather at 2025-01-15 23:00 CET = SMHI 2025-01-15 22:00 UTC: 2.8 degC
+    weather at 2025-01-16 04:00 CET = SMHI 2025-01-16 03:00 UTC: 3.6 degC
+
+Result: main fit (night means)
+  Site A (364 nights): temperature: Xb 7.5, b1 18.71 kW per degC, R2 0.58, p <0.001; enthalpy: Xb 16, b1 6.41 kW per kJ/kg, R2 0.56, p <0.001; higher R2: temperature
+  Site B (364 nights): temperature: Xb 2.5, b1 4.32 kW per degC, R2 0.17, p <0.001; enthalpy: Xb 9, b1 1.89 kW per kJ/kg, R2 0.16, p <0.001; higher R2: temperature
+  Site C (364 nights): temperature: Xb 1, b1 2.48 kW per degC, R2 0.57, p <0.001; enthalpy: Xb 8.5, b1 1.15 kW per kJ/kg, R2 0.56, p <0.001; higher R2: temperature
+  Site D (364 nights): temperature: Xb 0, b1 8.71 kW per degC, R2 0.08, p <0.001; enthalpy: Xb 8.5, b1 4.19 kW per kJ/kg, R2 0.08, p <0.001; higher R2: enthalpy
+  Site E (364 nights): temperature: Xb 10, b1 50.99 kW per degC, R2 0.28, p <0.001; enthalpy: Xb 27, b1 20.65 kW per kJ/kg, R2 0.27, p <0.001; higher R2: temperature
+  Site F (364 nights): temperature: Xb 0, b1 4.51 kW per degC, R2 0.43, p <0.001; enthalpy: Xb 8.5, b1 2.13 kW per kJ/kg, R2 0.41, p <0.001; higher R2: temperature
+  Site H (364 nights): temperature: Xb 0, b1 0.38 kW per degC, R2 0.02, p 0.107 -> no temperature dependence; enthalpy: Xb 8.5, b1 0.14 kW per kJ/kg, R2 0.01, p 0.208 -> no temperature dependence; higher R2: temperature
+  Site I (364 nights): temperature: Xb 3.5, b1 2.82 kW per degC, R2 0.49, p <0.001; enthalpy: Xb 14.5, b1 1.35 kW per kJ/kg, R2 0.51, p <0.001; higher R2: enthalpy
+  Site J (364 nights): temperature: Xb 15.5, b1 3.56 kW per degC, R2 0.01, p 0.010; enthalpy: Xb 39, b1 1.07 kW per kJ/kg, R2 0.01, p 0.021; higher R2: temperature
+  Site L (364 nights): temperature: Xb 5, b1 1.12 kW per degC, R2 0.82, p <0.001; enthalpy: Xb 14.5, b1 0.48 kW per kJ/kg, R2 0.84, p <0.001; higher R2: enthalpy
+  Site M (364 nights): temperature: Xb 0, b1 0.51 kW per degC, R2 0.15, p 0.002; enthalpy: Xb 8.5, b1 0.24 kW per kJ/kg, R2 0.14, p 0.002; higher R2: temperature
+  Site N (364 nights): temperature: Xb 3.5, b1 -0.56 kW per degC, R2 0.04, p 0.125 -> no temperature dependence; enthalpy: Xb 14, b1 -0.26 kW per kJ/kg, R2 0.04, p 0.138 -> no temperature dependence; higher R2: temperature
+  Site O (364 nights): temperature: Xb 3.5, b1 6.35 kW per degC, R2 0.64, p <0.001; enthalpy: Xb 12.5, b1 2.84 kW per kJ/kg, R2 0.65, p <0.001; higher R2: enthalpy
+  Site P (364 nights): temperature: Xb 2, b1 2.10 kW per degC, R2 0.80, p <0.001; enthalpy: Xb 9, b1 0.94 kW per kJ/kg, R2 0.78, p <0.001; higher R2: temperature
+  Site Q (364 nights): temperature: Xb 9.5, b1 -0.07 kW per degC, R2 0.00, p 0.611 -> no temperature dependence; enthalpy: Xb 8.5, b1 0.02 kW per kJ/kg, R2 0.00, p 0.736 -> no temperature dependence; higher R2: temperature
+  Site R (364 nights): temperature: Xb 10.5, b1 1.05 kW per degC, R2 0.07, p 0.007; enthalpy: Xb 28.5, b1 0.42 kW per kJ/kg, R2 0.07, p 0.012; higher R2: temperature
+  Pool, year: temperature-dependent load mean 499 kW, P10 14 kW, max 2349 kW; mean total load 6197 kW (enthalpy model: mean 416 kW)
+
+Interpretation
+  - The temperature-dependent part is refrigeration almost by definition, but it is a LOWER BOUND: the
+    refrigeration needed even in cold weather (heat from goods, people, fans and through the walls) ends
+    up in b0.
+  - b0 is therefore not 'non-refrigeration'; it is everything that does not vary with outdoor temperature.
+  - R_h is evaluated for every hour with the NIGHT fit's b1 and Xb; the daily-mean check fit (sites
+    without solar) shows how much stronger the dependence is in daytime.
+
+Limitations
+  - One year (2025) and one weather station.
+  - Both methods give lower bounds for refrigeration; neither can say how much of the
+    temperature-independent base is refrigeration. That is what RQ2 addresses.
+  - For the solar sites, only the night-based results (method 1 main fit, method 2) are unaffected by
+    solar production.
+
+Checks
+  [ok] all 16 sites found (16: Site A, Site B, Site C, Site D, Site E, Site F, Site H, Site I, Site J, Site L, Site M, Site N, Site O, Site P, Site Q, Site R)
+  [ok] same cleaned series as the RQ1 run: hourly load equals reducible_power.csv load_kw (max difference 0.005 kW)
+  [ok] same night base as the RQ1 run (max difference 0.005 kW)
+  [ok] weather converted UTC -> CET (+1 h all year); nights align with the meter nights (spot check below)
+  [ok] main fit: at least 200 nights per site (min 364)
+  [ok] b1 >= 0 wherever a temperature dependence is reported
+  [ok] sites named only 'Site X'
