@@ -1,23 +1,27 @@
 \begin{table}[htbp]
 \centering
-\caption{Estimated rebound after a call-off at each of the month's 10 highest SE4 hours: the pool is reduced by its firm level $L_m$ for $D=1$\,h and catches up $E = L_m D (1+\alpha)$ with $\alpha=0.1$ in the following hours, each up to the headroom to the month's P99 pool load. Median and max: recovery time of the recovered call-offs. Not rec.\ = not caught up within 6\,h; collides = a recovery hour is itself one of the month's highest SE4 hours. Estimated, not observed.}
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Estimated rebound after a call-off at each of the month's 10 highest SE4 hours, at $f=1$ and $f=0.5$: the pool is reduced by its firm level $L_m$ for $D=1$\,h and catches up $E = L_m D (1+\alpha)$ with $\alpha=0.1$ in the following hours, each up to the headroom to the month's P99 pool load. Med./Max: recovery time (h) of the recovered call-offs; Coll.: share of call-offs with a recovery hour that is itself one of the month's highest SE4 hours; N.r.: share not caught up within 6\,h (\%). Estimated, not observed.}
 \label{tab:rebound_se4}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrrrrrr}
 \toprule
-Month & $E$ (kWh) & Median (h) & Max (h) & Collide (\%) & Not rec.\ (\%) \\
+ & \multicolumn{5}{c}{$f = 1$} & \multicolumn{5}{c}{$f = 0.5$} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Month & $E$ (kWh) & Med. & Max & Coll. & N.r. & $E$ (kWh) & Med. & Max & Coll. & N.r. \\
 \midrule
-Jan & 517 & 2 & 4 & 80 & 0 \\
-Feb & 411 & 2 & 4 & 30 & 0 \\
-Mar & 372 & 1 & 1 & 50 & 0 \\
-Apr & 319 & 1 & 1 & 40 & 0 \\
-May & 386 & 1 & 2 & 70 & 0 \\
-Jun & 444 & 1 & 1 & 90 & 0 \\
-Jul & 590 & 1 & 1 & 80 & 0 \\
-Aug & 488 & 1 & 1 & 40 & 0 \\
-Sep & 491 & 1 & 1 & 40 & 0 \\
-Oct & 465 & 1 & 2 & 50 & 0 \\
-Nov & 469 & 1 & 3 & 60 & 0 \\
-Dec & 467 & 1 & 1 & 50 & 0 \\
+Jan & 1\,035 & 3 & 6 & 90 & 0 & 517 & 2 & 4 & 80 & 0 \\
+Feb & 822 & 2 & 4 & 30 & 0 & 411 & 2 & 4 & 30 & 0 \\
+Mar & 745 & 1 & 2 & 50 & 0 & 372 & 1 & 1 & 50 & 0 \\
+Apr & 639 & 1 & 1 & 40 & 0 & 319 & 1 & 1 & 40 & 0 \\
+May & 772 & 1 & 3 & 70 & 0 & 386 & 1 & 2 & 70 & 0 \\
+Jun & 889 & 1 & 2 & 90 & 0 & 444 & 1 & 1 & 90 & 0 \\
+Jul & 1\,179 & 1 & 1 & 80 & 0 & 590 & 1 & 1 & 80 & 0 \\
+Aug & 976 & 1 & 2 & 40 & 0 & 488 & 1 & 1 & 40 & 0 \\
+Sep & 982 & 1 & 2 & 40 & 0 & 491 & 1 & 1 & 40 & 0 \\
+Oct & 929 & 1 & 2 & 50 & 0 & 465 & 1 & 2 & 50 & 0 \\
+Nov & 939 & 2 & 4 & 60 & 0 & 469 & 1 & 3 & 60 & 0 \\
+Dec & 935 & 1 & 2 & 50 & 0 & 467 & 1 & 1 & 50 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}

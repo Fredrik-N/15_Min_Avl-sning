@@ -1,23 +1,25 @@
 \begin{table}[htbp]
 \centering
-\caption{The pool's firm level (P10) per month over all hours and over the month's 10 highest SE4 consumption hours (kW), and their ratio. SE4 (eSett open data, 2025) is used only for timing.}
+\caption{The pool's firm level (P10) per month over all hours and over the month's 10 highest SE4 consumption hours (kW), and their ratio, at $f = 1$ (main case) and $f = 0.5$. SE4 (eSett open data, 2025) is used only for timing.}
 \label{tab:superposition_se4}
-\begin{tabular}{lrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-Month & P10 all hours & P10 top-10 SE4 hours & Ratio \\
+ & \multicolumn{3}{c}{$f = 1$} & \multicolumn{3}{c}{$f = 0.5$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Month & All hours & Top-10 SE4 & Ratio & All hours & Top-10 SE4 & Ratio \\
 \midrule
-Jan & 470 & 1\,117 & 2.37 \\
-Feb & 374 & 1\,285 & 3.44 \\
-Mar & 339 & 775 & 2.29 \\
-Apr & 290 & 613 & 2.11 \\
-May & 351 & 645 & 1.84 \\
-Jun$^{a}$ & 404 & 686 & 1.70 \\
-Jul$^{a}$ & 536 & 1\,070 & 2.00 \\
-Aug$^{a}$ & 444 & 929 & 2.09 \\
-Sep & 446 & 950 & 2.13 \\
-Oct & 422 & 853 & 2.02 \\
-Nov & 427 & 1\,125 & 2.64 \\
-Dec & 425 & 905 & 2.13 \\
+Jan & 941 & 2\,234 & 2.37 & 470 & 1\,117 & 2.37 \\
+Feb & 748 & 2\,569 & 3.44 & 374 & 1\,285 & 3.44 \\
+Mar & 677 & 1\,550 & 2.29 & 339 & 775 & 2.29 \\
+Apr & 581 & 1\,225 & 2.11 & 290 & 613 & 2.11 \\
+May & 702 & 1\,290 & 1.84 & 351 & 645 & 1.84 \\
+Jun$^{a}$ & 808 & 1\,372 & 1.70 & 404 & 686 & 1.70 \\
+Jul$^{a}$ & 1\,072 & 2\,140 & 2.00 & 536 & 1\,070 & 2.00 \\
+Aug$^{a}$ & 887 & 1\,857 & 2.09 & 444 & 929 & 2.09 \\
+Sep & 893 & 1\,900 & 2.13 & 446 & 950 & 2.13 \\
+Oct & 845 & 1\,706 & 2.02 & 422 & 853 & 2.02 \\
+Nov & 854 & 2\,251 & 2.64 & 427 & 1\,125 & 2.64 \\
+Dec & 850 & 1\,810 & 2.13 & 425 & 905 & 2.13 \\
 \bottomrule
 \end{tabular}
 \par\smallskip\footnotesize $^{a}$ June--August: SE4's highest hours fall at midday, when the solar panels lower the net load of the PV sites; the pool's flexibility in these hours is a lower bound.

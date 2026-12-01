@@ -1,28 +1,28 @@
-﻿parameter;value;L_MODE;TOP_N;annual_value_SEK;annual_net_SEK;months_with_level;note;net_at;n_calloffs;recovery_median_h;recovery_max_h;share_collide;share_not_recovered
-base;config;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-L_MODE x TOP_N;all_hours;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-L_MODE x TOP_N;top_se4_hours, N=5;top_se4_hours;5,0;480670,0;322049,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-L_MODE x TOP_N;top_se4_hours, N=10;top_se4_hours;10,0;438109,0;293533,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-L_MODE x TOP_N;top_se4_hours, N=20;top_se4_hours;20,0;402289,0;269534,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-P_SUB;16;all_hours;;78847,0;13798,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-P_SUB;30;all_hours;;147838,0;82789,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-P_SUB;40;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-P_SUB;50;all_hours;;246396,0;181348,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-F_SHARE;0.3;all_hours;;118270,0;79241,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-F_SHARE;0.5;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-F_SHARE;1.0;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-PERCENTILE;P5;all_hours;;132115,0;88517,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-PERCENTILE;P10;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-PERCENTILE;P20;all_hours;;264989,0;177542,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-BLOCK_H;1;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-BLOCK_H;2;all_hours;;169901,0;113834,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-BLOCK_H;4;all_hours;;127970,0;85740,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-POOL;selected;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-POOL;without_3_smallest;all_hours;;193464,0;129621,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-POOL;without_D;all_hours;;160637,0;107627,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;
-rebound D x ALPHA;D=1, ALPHA=0;all_hours;10,0;;;;;;120,0;1,0;4,0;0,567;0,0
-rebound D x ALPHA;D=1, ALPHA=0.1;all_hours;10,0;;;;;;120,0;1,0;4,0;0,567;0,0
-rebound D x ALPHA;D=1, ALPHA=0.2;all_hours;10,0;;;;;;120,0;1,0;5,0;0,567;0,0
-rebound D x ALPHA;D=2, ALPHA=0;all_hours;10,0;;;;;;120,0;1,0;5,0;0,3;0,008
-rebound D x ALPHA;D=2, ALPHA=0.1;all_hours;10,0;;;;;;120,0;1,0;5,0;0,308;0,008
-rebound D x ALPHA;D=2, ALPHA=0.2;all_hours;10,0;;;;;;120,0;1,0;5,0;0,308;0,008
+﻿parameter;value;L_MODE;TOP_N;annual_value_SEK;annual_net_SEK;months_with_level;note;net_at;F_SHARE;n_calloffs;recovery_median_h;recovery_max_h;share_collide;share_not_recovered
+base;config;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+L_MODE x TOP_N;all_hours;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+L_MODE x TOP_N;top_se4_hours, N=5;top_se4_hours;5,0;961341,0;644098,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+L_MODE x TOP_N;top_se4_hours, N=10;top_se4_hours;10,0;876219,0;587067,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+L_MODE x TOP_N;top_se4_hours, N=20;top_se4_hours;20,0;804579,0;539068,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+P_SUB;16;all_hours;;157694,0;27596,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+P_SUB;30;all_hours;;295676,0;165578,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+P_SUB;40;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+P_SUB;50;all_hours;;492793,0;362696,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+F_SHARE;0.3;all_hours;;118270,0;79241,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+F_SHARE;0.5;all_hours;;197117,0;132069,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+F_SHARE;1.0;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+PERCENTILE;P5;all_hours;;264231,0;177035,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+PERCENTILE;P10;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+PERCENTILE;P20;all_hours;;529977,0;355085,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+BLOCK_H;1;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+BLOCK_H;2;all_hours;;339803,0;227668,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+BLOCK_H;4;all_hours;;255940,0;171480,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+POOL;selected;all_hours;;394234,0;264137,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+POOL;without_3_smallest;all_hours;;386928,0;259242,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+POOL;without_D;all_hours;;321274,0;215254,0;12,0;;H_a=4 h/month, pi_a=3300 SEK/MWh, no reservation;;;;;;
+rebound D x ALPHA;D=1, ALPHA=0;all_hours;10,0;;;;;;1,0;120,0;1,0;6,0;0,567;0,0
+rebound D x ALPHA;D=1, ALPHA=0.1;all_hours;10,0;;;;;;1,0;120,0;1,0;6,0;0,575;0,0
+rebound D x ALPHA;D=1, ALPHA=0.2;all_hours;10,0;;;;;;1,0;120,0;1,0;6,0;0,575;0,0
+rebound D x ALPHA;D=2, ALPHA=0;all_hours;10,0;;;;;;1,0;120,0;2,0;6,0;0,308;0,025
+rebound D x ALPHA;D=2, ALPHA=0.1;all_hours;10,0;;;;;;1,0;120,0;2,0;6,0;0,308;0,025
+rebound D x ALPHA;D=2, ALPHA=0.2;all_hours;10,0;;;;;;1,0;120,0;2,0;6,0;0,308;0,025
