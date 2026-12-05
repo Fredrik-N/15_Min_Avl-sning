@@ -1,0 +1,73 @@
+rq1_firm_hourly -- the pool's firm flexibility per hour (task_rq1_firm_hourly.md)
+Pool selected (16 sites), BLOCK_H=1, dark-hour base, POOL_TIME=cet (CET all year), f = 1 (main) and f = 0.5; run 2026-12-05 19:33
+
+Definition
+  firm_flex(m, hour, daytype) = P10 of the pool's flexibility above base over all hours in month m with that hour of day
+  and day type; P50 (median) is computed as the sensitivity. Same functions as peak_shaving.py (imported), so
+  the numbers are those of the firm_flex_h of the peak-shaving run (check below).
+  Day types: working day = Monday-Friday excluding Swedish public holidays and the extra days off below;
+  weekend+holiday = the rest. Hours of day 0-23 on the CET clock (no summer-time shift in the meter data).
+  The firm level around the clock = P10 over ALL hours of the month (the v3 value, value_table.tex); it was called
+  'firm level' before. Windows 07-11 and 16-20 = the hours starting 07-10 and 16-19.
+  The firm level is estimated from the same month it is used for (within-month, not a forecast).
+
+Days off 2025 used for the day types (weekends are days off too), 16 dates:
+  Swedish public holidays: Nyårsdagen 01 Jan, Trettondedag jul 06 Jan, Långfredagen 18 Apr, Påskdagen 20 Apr, Annandag påsk 21 Apr, Första maj 01 May, Kristi himmelsfärds dag 29 May, Sveriges nationaldag 06 Jun, Pingstdagen 08 Jun, Midsommardagen 21 Jun, Alla helgons dag 01 Nov, Juldagen 25 Dec, Annandag jul 26 Dec
+  De facto days off added (DAYS_OFF_EXTRA, as in the peak-shaving run): 20 Jun, 24 Dec, 31 Dec
+
+Day counts per month (calendar days; days with pool data):
+    Jan: working days 21 (with pool data 21), weekend+holiday days 10 (with pool data 10)
+    Feb: working days 20 (with pool data 20), weekend+holiday days 8 (with pool data 8)
+    Mar: working days 21 (with pool data 21), weekend+holiday days 10 (with pool data 10)
+    Apr: working days 20 (with pool data 20), weekend+holiday days 10 (with pool data 10)
+    May: working days 20 (with pool data 20), weekend+holiday days 11 (with pool data 11)
+    Jun: working days 19 (with pool data 19), weekend+holiday days 11 (with pool data 11)
+    Jul: working days 23 (with pool data 23), weekend+holiday days 8 (with pool data 8)
+    Aug: working days 21 (with pool data 21), weekend+holiday days 10 (with pool data 10)
+    Sep: working days 22 (with pool data 22), weekend+holiday days 8 (with pool data 8)
+    Oct: working days 23 (with pool data 23), weekend+holiday days 8 (with pool data 8)
+    Nov: working days 20 (with pool data 20), weekend+holiday days 10 (with pool data 10)
+    Dec: working days 19 (with pool data 19), weekend+holiday days 12 (with pool data 12)
+  Values behind each cell: working days 19-23, weekend+holiday 8-12 (n per cell in firm_hourly_profiles.csv).
+  No cell rests on fewer than 5 values.
+
+The month's 10 highest SE4 hours (marked in the heatmaps; the working-day map shows those on working days):
+    Jan: 10 of 10 on working days; highest hour 01-13 08:00
+    Feb: 10 of 10 on working days; highest hour 02-18 07:00
+    Mar: 10 of 10 on working days; highest hour 03-17 07:00
+    Apr: 10 of 10 on working days; highest hour 04-10 06:00
+    May: 10 of 10 on working days; highest hour 05-05 06:00
+    Jun: 10 of 10 on working days; highest hour 06-10 12:00
+    Jul: 10 of 10 on working days; highest hour 07-02 11:00
+    Aug: 10 of 10 on working days; highest hour 08-26 06:00
+    Sep: 10 of 10 on working days; highest hour 09-24 06:00
+    Oct: 10 of 10 on working days; highest hour 10-20 06:00
+    Nov: 10 of 10 on working days; highest hour 11-20 17:00
+    Dec: 9 of 10 on working days; highest hour 12-30 17:00
+  Marked: working-day map 119, weekend map 1 of 120.
+
+Firm level per hour against around the clock (cells where P10 per hour is LOWER than the around-the-clock level):
+  working days: 2 of 288 month x hour cells
+  weekends and holidays: 216 of 288 month x hour cells
+
+Year means, working days, f = 1 (kW): around the clock 821; per hour min 965, max 2,291; 07-11 1,816; 16-20 1,510; at the highest SE4 hour 2,016
+Year means, working days, f = 0.5 (kW): around the clock 411; per hour min 483, max 1,145; 07-11 908; 16-20 755; at the highest SE4 hour 1,008
+Heatmap colour scale: 0-3,000 kW (data maximum 2,873.3 kW rounded up to the next 500 kW), the same for working days and weekend+holiday.
+
+Limitations
+  - In working hours the load above the night base also contains lighting, truck charging and other activity, so f = 1 is a weaker upper bound in exactly those hours; compare with the refrigeration estimates (0.5-1 MW varying load).
+  - P10 of about 20 values (working days) is close to the second-lowest value; the median is given as a sensitivity (P50 in firm_hourly_profiles.csv and in the profile figure). Weekend+holiday cells rest on 8-12 values.
+  - One year (2025); each month's level is estimated from the same month's data (within-month, not a forecast).
+
+Checks (ok = passed, FAILED = the run exits with 1, skipped = not run):
+  [ok] P10 per hour equals firm_flex_h of the peak-shaving code for every month, hour and day type (max difference 0 over 8,760 SE4 hours; NaN pattern equal: True)
+  [ok] P10 and n values equal peak_shaving's firm_flex_by_hour_type.csv (max difference 0.0050 kW, the file has 2 decimals; 0 cells with another n)
+  [ok] every cell recomputed independently with numpy percentiles (P10 and P50); max difference 2.27374e-13 kW
+  [ok] P10 <= P50 in every cell (576 cells with values)
+  [ok] cells with fewer than 5 values: 0 on working days, 0 on weekend+holiday (expected only weekend+holiday; n per cell in firm_hourly_profiles.csv)
+  [ok] every working-day cell has values (min n = 19)
+  [ok] the firm level around the clock equals L_m of value_table.tex (max difference 0.47 kW, table is rounded)
+  [ok] sites named only 'Site X'
+  [ok] the pool holds 16 sites (found 16)
+  [ok] POOL_TIME = 'cet': meter clock confirmed by Öresundskraft (all meter data in CET)
+  [ok] no reference to the area grid series in the outputs
