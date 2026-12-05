@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\caption{Peak shaving against a scenario load with SE4's shape scaled to a 100\,MW peak (not Öresundskraft's load): the largest cut $\Delta P$ of each month's maximum that the pool can cover in every hour above the new limit, using firm flexibility per hour: P10 of the pool's flexibility over the same hour of day and day type (working day / weekend and holiday) in the month; 1-hour blocks, all days, 16 sites, $f = 1$. Everything from $\Delta P$ to the right is with rebound and an endurance limit of 2\,h (Nov--Mar), 1.5\,h (Apr, May, Sep, Oct) and 1\,h (Jun--Aug) at full cut, at most 4\,h per run. $V = p_{\mathrm{sub}}\Delta P$ with $p_{\mathrm{sub}} = 40$\,SEK/kW per month; net = $V$ minus the delivered energy at the price in the heading (SEK/MWh). Binding condition: the condition whose removal would allow a larger $\Delta P$ (flex = the firm flexibility in the peak hour). Year: sums for hours, kWh and SEK, mean for kW, maximum for the longest run.}
+\label{tab:peak_shaving_firm_endurance}
+\begin{tabular}{lrlrrrrrr}
+\toprule
+Month & $\Delta P$ & Binding & Hours & Longest & Energy & $V$ & Net at 3\,300 & Net at 10\,000 \\
+ & (kW) & condition & shaved & run (h) & (kWh) & (SEK) & (SEK) & (SEK) \\
+\midrule
+Jan & 1\,527 & rebound & 2 & 2 & 2\,106 & 61\,080 & 54\,129 & 40\,017 \\
+Feb & 2\,044 & rebound & 6 & 2 & 9\,889 & 81\,760 & 49\,127 & $-$17\,128 \\
+Mar & 1\,750 & flex & 3 & 2 & 2\,463 & 70\,000 & 61\,872 & 45\,369 \\
+Apr & 1\,454 & flex & 4 & 2 & 3\,236 & 58\,160 & 47\,482 & 25\,803 \\
+May & 1\,201 & flex & 4 & 2 & 1\,503 & 48\,040 & 43\,080 & 33\,011 \\
+Jun$^{a}$ & 987 & endurance & 3 & 3 & 1\,904 & 39\,480 & 33\,198 & 20\,442 \\
+Jul$^{a}$ & 694 & endurance & 3 & 3 & 1\,780 & 27\,760 & 21\,887 & 9\,964 \\
+Aug$^{a}$ & 1\,372 & endurance & 8 & 2 & 4\,469 & 54\,880 & 40\,133 & 10\,191 \\
+Sep & 2\,445 & flex & 7 & 2 & 5\,381 & 97\,800 & 80\,043 & 43\,990 \\
+Oct & 1\,821 & endurance & 8 & 2 & 7\,968 & 72\,840 & 46\,545 & $-$6\,842 \\
+Nov & 1\,690 & endurance & 4 & 4 & 4\,027 & 67\,600 & 54\,312 & 27\,332 \\
+Dec & 2\,101 & flex & 3 & 3 & 2\,886 & 84\,040 & 74\,517 & 55\,184 \\
+\midrule
+Year & 1\,590 & -- & 55 & 4 & 47\,611 & 763\,440 & 606\,324 & 287\,332 \\
+$f = 0.5$, year & 914 & -- & 32 & 3 & 19\,953 & 438\,760 & 372\,916 & 239\,232 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^{a}$ June--August: lower bounds for the solar sites (SE4's highest hours fall at midday, when the solar panels lower the net load of the PV sites).
+\end{table}

@@ -1,0 +1,152 @@
+peak_shaving -- scenario load with SE4's shape, peak 100 MW (not Öresundskraft's load)
+FLEX_MODE=firm_hourly  FIRM_PCT=10  (sensitivity [50] and actual)  rebound on  endurance on
+F_SHARE=1, f = 0.5 beside  BLOCK_H=1  POOL=selected (16 sites)  P_SUB=40 SEK/kW per month  POOL_TIME=cet  C=[3300, 10000] SEK/MWh
+Rebound: ALPHA=0.1  MAX_RECOVERY_H=6  headroom = P99 of the pool's hourly load in the month  (as v3); sensitivity P_PEAK_MW = [50.0, 200.0]
+Endurance: E_SEASON_H (h at full cut) Jan 2, Feb 2, Mar 2, Apr 1.5, May 1.5, Jun 1, Jul 1, Aug 1, Sep 1.5, Oct 1.5, Nov 2, Dec 2;  MAX_RUN_H = 4;  sensitivity E_SEASON_H shifted [-0.5, 0.5] h, MAX_RUN_H [3, 6]
+Run 2026-12-05 18:53; same pool, base and clock as the v3 run.
+Hours with a load value but no flexibility value in the rule used (counted as flex = 0): 0; hours with no ACTUAL pool value: 0
+
+Hand check Nov (f = 1, firm P10 per hour, rebound on):
+  E_season(Nov) = 2 h at full cut, MAX_RUN_H = 4; S_m = 88,908.7 kW
+  main case: dP = 1,690 kW, T = 87,218.7 kW, V = 67,600 SEK; runs:
+    run 11-20 15:00 - 18:00, 4 h, energy 4,026.8 kWh; limit F_peak x E_season = 2,067.0 kW x 2 h = 4,134.1 kWh (energy/limit 0.974; length 4/4 h)  [ok]
+  without endurance (same rebound setting): dP = 2,067 kW, T = 86,841.7 kW, V = 82,680 SEK; the same rule applied to its runs:
+    run 11-20 13:00 - 18:00, 6 h, energy 6,139.6 kWh; limit F_peak x E_season = 2,067.0 kW x 2 h = 4,134.1 kWh (energy/limit 1.485; length 6/4 h)  [VIOLATES]
+    run 11-21 09:00 - 09:00, 1 h, energy 171.1 kWh; limit F_peak x E_season = 2,034.5 kW x 2 h = 4,069.0 kWh (energy/limit 0.042; length 1/4 h)  [ok]
+  shaved hours of the main case:
+    2025-11-20 15:00  load   87,913.2 kW  load - T    694.6 kW  flex used  2,426.4 kW  (actual  2,648.4)
+    2025-11-20 16:00  load   88,666.4 kW  load - T  1,447.7 kW  flex used  2,230.2 kW  (actual  2,423.7)
+    2025-11-20 17:00  load   88,908.7 kW  load - T  1,690.0 kW  flex used  2,067.0 kW  (actual  2,266.5)
+    2025-11-20 18:00  load   87,413.2 kW  load - T    194.5 kW  flex used  1,943.2 kW  (actual  2,110.8)
+    sum = 4,026.8 kWh; V = 40 x 1,690 = 67,600 SEK
+
+Binding condition per month (the condition whose removal would allow a larger dP; flex = firm flexibility in the peak hour):
+  f = 1: Jan rebound, Feb rebound, Mar flex, Apr flex, May flex, Jun endurance, Jul endurance, Aug endurance, Sep flex, Oct endurance, Nov endurance, Dec flex
+    count: endurance 5, flex 5, rebound 2
+  f = 0.5: Jan flex, Feb flex, Mar flex, Apr flex, May flex, Jun endurance, Jul endurance, Aug flex, Sep flex, Oct endurance, Nov flex, Dec flex
+    count: endurance 3, flex 9
+
+Tightest run per month, f = 1 (the run with the highest of energy / limit and length / MAX_RUN_H; every run satisfies both conditions):
+    Jan: 01-13 07:00, 2 h, energy 2,106.3 / limit 5,746.5 kWh = 0.367; length 2/4 h = 0.500; tighter limit: 4 h cap
+    Feb: 02-17 07:00, 2 h, energy 3,733.9 / limit 4,850.8 kWh = 0.770; length 2/4 h = 0.500; tighter limit: energy
+    Mar: 03-14 08:00, 2 h, energy 713.1 / limit 2,683.3 kWh = 0.266; length 2/4 h = 0.500; tighter limit: 4 h cap
+    Apr: 04-10 06:00, 2 h, energy 1,990.7 / limit 2,181.3 kWh = 0.913; length 2/4 h = 0.500; tighter limit: energy
+    May: 05-05 06:00, 2 h, energy 1,450.3 / limit 1,802.6 kWh = 0.805; length 2/4 h = 0.500; tighter limit: energy
+    Jun: 06-10 12:00, 3 h, energy 1,903.8 / limit 1,904.2 kWh = 1.000; length 3/4 h = 0.750; tighter limit: energy
+    Jul: 07-02 11:00, 3 h, energy 1,779.6 / limit 1,781.6 kWh = 0.999; length 3/4 h = 0.750; tighter limit: energy
+    Aug: 08-29 09:00, 2 h, energy 1,723.1 / limit 1,723.3 kWh = 1.000; length 2/4 h = 0.500; tighter limit: energy
+    Sep: 09-24 06:00, 2 h, energy 3,086.2 / limit 3,668.2 kWh = 0.841; length 2/4 h = 0.500; tighter limit: energy
+    Oct: 10-20 06:00, 2 h, energy 3,641.9 / limit 3,642.6 kWh = 1.000; length 2/4 h = 0.500; tighter limit: energy
+    Nov: 11-20 15:00, 4 h, energy 4,026.8 / limit 4,134.1 kWh = 0.974; length 4/4 h = 1.000; tighter limit: 4 h cap
+    Dec: 12-30 16:00, 3 h, energy 2,885.6 / limit 4,203.3 kWh = 0.687; length 3/4 h = 0.750; tighter limit: 4 h cap
+
+Year value (gross SEK; P_PEAK = 100 MW), f = 1
+  all hours, value_table.tex:                       394,234
+  top-10 SE4 hours, se4_value/ (P10 over those hours):      876,219
+  main case (firm P10 per hour, rebound on, endurance on): V 763,440; net at 3,300: 606,324, at 10,000: 287,332
+
+Sensitivities (year totals; sensitivity_peak_shaving.csv):
+  main                       f = 1: dP mean 1,590.5 kW, V    763,440 SEK,   55 h, longest run 4 h, energy    47,611 kWh
+  E_SEASON_H -0.5 h          f = 1: dP mean 1,358.3 kW, V    652,000 SEK,   42 h, longest run 3 h, energy    34,668 kWh
+  E_SEASON_H +0.5 h          f = 1: dP mean 1,693.8 kW, V    813,040 SEK,   66 h, longest run 4 h, energy    56,450 kWh
+  MAX_RUN_H 3                f = 1: dP mean 1,574.2 kW, V    755,640 SEK,   54 h, longest run 3 h, energy    46,831 kWh
+  MAX_RUN_H 6                f = 1: dP mean 1,592.2 kW, V    764,280 SEK,   56 h, longest run 5 h, energy    47,715 kWh
+  endurance off              f = 1: dP mean 1,747.3 kW, V    838,720 SEK,   70 h, longest run 6 h, energy    59,844 kWh
+  rebound off                f = 1: dP mean 1,736.3 kW, V    833,440 SEK,   56 h, longest run 4 h, energy    53,211 kWh
+  shared recovery off        f = 1: dP mean 1,590.5 kW, V    763,440 SEK,   55 h, longest run 4 h, energy    47,611 kWh
+  P_PEAK 50 MW               f = 1: dP mean 1,369.3 kW, V    657,280 SEK,  116 h, longest run 4 h, energy    75,671 kWh
+  P_PEAK 200 MW              f = 1: dP mean 1,735.5 kW, V    833,040 SEK,   31 h, longest run 3 h, energy    36,847 kWh
+  firm P50                   f = 1: dP mean 1,779.8 kW, V    854,280 SEK,   70 h, longest run 4 h, energy    61,229 kWh
+  actual flex (hindsight)    f = 1: dP mean 1,744.8 kW, V    837,480 SEK,   67 h, longest run 4 h, energy    60,040 kWh
+  main                       f = 0.5: dP mean   914.1 kW, V    438,760 SEK,   32 h, longest run 3 h, energy    19,953 kWh
+  E_SEASON_H -0.5 h          f = 0.5: dP mean   800.9 kW, V    384,440 SEK,   26 h, longest run 3 h, energy    16,006 kWh
+  E_SEASON_H +0.5 h          f = 0.5: dP mean   961.4 kW, V    461,480 SEK,   33 h, longest run 3 h, energy    21,918 kWh
+  MAX_RUN_H 3                f = 0.5: dP mean   914.1 kW, V    438,760 SEK,   32 h, longest run 3 h, energy    19,953 kWh
+  MAX_RUN_H 6                f = 0.5: dP mean   914.1 kW, V    438,760 SEK,   32 h, longest run 3 h, energy    19,953 kWh
+  endurance off              f = 0.5: dP mean 1,000.4 kW, V    480,200 SEK,   35 h, longest run 3 h, energy    23,482 kWh
+  rebound off                f = 0.5: dP mean   914.1 kW, V    438,760 SEK,   32 h, longest run 3 h, energy    19,953 kWh
+  shared recovery off        f = 0.5: dP mean   914.1 kW, V    438,760 SEK,   32 h, longest run 3 h, energy    19,953 kWh
+  P_PEAK 50 MW               f = 0.5: dP mean   860.9 kW, V    413,240 SEK,   56 h, longest run 4 h, energy    26,339 kWh
+  P_PEAK 200 MW              f = 0.5: dP mean   944.7 kW, V    453,440 SEK,   24 h, longest run 3 h, energy    16,543 kWh
+  firm P50                   f = 0.5: dP mean 1,042.8 kW, V    500,560 SEK,   33 h, longest run 3 h, energy    23,888 kWh
+  actual flex (hindsight)    f = 0.5: dP mean 1,034.2 kW, V    496,440 SEK,   33 h, longest run 3 h, energy    24,320 kWh
+
+Effect of the three extra days off (endurance off, shared recovery off, vs the 18:17 run): differs in: f=0.5 Jun; f=0.5 Dec; f=1 Jun; f=1 Dec  (first differences: f=1 Jun dP_kW 1790 -> 1904 kW; f=1 Dec dP_kW 1970 -> 2101 kW; f=1 Dec dP_rb_kW 1970 -> 2101 kW; f=0.5 Jun dP_kW 895 -> 952 kW; f=0.5 Jun dP_rb_kW 895 -> 952 kW; f=0.5 Dec dP_kW 985 -> 1050 kW)
+
+Rebound windows: 1 of the 30 runs of the main case (f = 1) are followed by another run within 6 h, so their recovery windows share hours. With SHARED_RECOVERY the runs are processed in time order and each run's recovery energy is added to the load of the hours it uses before the next run is checked.
+Shared recovery (SHARED_RECOVERY on) vs each run on its own, main case: no month changes (same dP in every month, both f)
+
+Feasibility is monotone in dP in every month of the main case: dP equals the safe dP.
+
+Which endurance limit binds (remove the energy limit or the cap in turn; main case):
+  f = 1: months where endurance binds: 5 of 12; limit that binds dP: cap 1, energy 4  (Jun energy, Jul energy, Aug energy, Oct energy, Nov cap)
+       tightest run of the month: tighter limit cap 4, energy 8
+  f = 0.5: months where endurance binds: 3 of 12; limit that binds dP: energy 3  (Jun energy, Jul energy, Oct energy)
+       tightest run of the month: tighter limit energy 12
+  The 4 h cap limits dP in 1 of the 5 endurance-bound months (f = 1). Where the cap binds at low energy use, the cap and not the interview-based energy limit is doing the work: see the MAX_RUN_H rows in the sensitivities.
+
+Days off 2025 used for the day types (weekends are days off too), 16 dates:
+  Swedish public holidays: Nyårsdagen 01 Jan, Trettondedag jul 06 Jan, Långfredagen 18 Apr, Påskdagen 20 Apr, Annandag påsk 21 Apr, Första maj 01 May, Kristi himmelsfärds dag 29 May, Sveriges nationaldag 06 Jun, Pingstdagen 08 Jun, Midsommardagen 21 Jun, Alla helgons dag 01 Nov, Juldagen 25 Dec, Annandag jul 26 Dec
+  De facto days off added (DAYS_OFF_EXTRA): Midsommarafton 20 Jun, Julafton 24 Dec, Nyårsafton 31 Dec
+
+Values behind each firm percentile (hours of the same month, hour of day and day type; 5 is the flag limit; full table in firm_flex_by_hour_type.csv):
+    Jan: working_day: 21-21 values; weekend_holiday: 10-10 values
+    Feb: working_day: 20-20 values; weekend_holiday: 8-8 values
+    Mar: working_day: 21-21 values; weekend_holiday: 10-10 values
+    Apr: working_day: 20-20 values; weekend_holiday: 10-10 values
+    May: working_day: 20-20 values; weekend_holiday: 11-11 values
+    Jun: working_day: 19-19 values; weekend_holiday: 11-11 values
+    Jul: working_day: 23-23 values; weekend_holiday: 8-8 values
+    Aug: working_day: 21-21 values; weekend_holiday: 10-10 values
+    Sep: working_day: 22-22 values; weekend_holiday: 8-8 values
+    Oct: working_day: 23-23 values; weekend_holiday: 8-8 values
+    Nov: working_day: 20-20 values; weekend_holiday: 10-10 values
+    Dec: working_day: 19-19 values; weekend_holiday: 12-12 values
+  No hour type rests on fewer than 5 values.
+  The firm level is estimated from the same month it is used in (a within-month estimate, not a forecast).
+  Hours where the pool has no actual value still get the firm value of their hour type (computed from the other hours of the type).
+
+Assumptions
+  - The DSO's load has SE4's hourly shape and a 100 MW peak (SE4 scaled with the year's maximum, so the months keep their real differences).
+  - The DSO knows its peak hours in advance (perfect foresight): the result is an upper bound for the given load.
+  - The pool can count on the firm flexibility of the hour type (P10 of the same hour of day and day type in the month); the actual hour-by-hour flexibility is the hindsight upper bound.
+  - Payment per delivered MWh only (no payment for availability).
+  - Endurance is treated as an energy budget per run (depth x duration): a run may shave at most F_peak x E_season kWh, with F_peak the firm flexibility in the run's hour with the largest required cut, so cutting 50 % for 4 h counts like cutting 100 % for 2 h; plus a hard cap of MAX_RUN_H hours per run. E_season comes from interviews (winter about 2 h and summer about 0.5-1 h, Ambidex; 2-3 h technically and at most 1 h on a warm summer afternoon, Customer B; two-hour tests without effect on the goods, Skye). The shoulder months (Apr, May, Sep, Oct: 1.5 h) are interpolated: this is an assumption.
+  - Rebound uses shared recovery: runs are processed in time order, each run's recovery energy (1 + ALPHA) is added to the load of the hours it uses (earliest hours first, within MAX_RECOVERY_H), and a later run, including one that starts during an earlier run's recovery, only sees the headroom that is left; the hours of a later run give no room. Endurance is evaluated per run.
+
+Limitations
+  - SE4 is a proxy for the DSO's load.
+  - A local load is likely peakier than the SE4 aggregate, which would mean fewer hours to shave; the SE4 shape is therefore probably on the conservative side, but this is not verified.
+  - One year (2025).
+  - The endurance values come from interviews, not measurements, and apply to the refrigeration load; at f = 1 the flexibility in working hours also contains other load, whose endurance is not known.
+  - Summer top hours fall at midday: a lower bound for the solar sites.
+  - Rebound is estimated, not observed.
+
+Checks (ok = passed, FAILED = the run exits with 1, skipped / note = reported, not a failure):
+  [ok] max(load_h) over 2025 = 100,000 kW exactly (found 100,000.000000)
+  [ok] flex_h = 0 in every hour: dP = 0 in every month
+  [ok] flex_h = 500 kW in every hour (flex only): dP = 500 in every month (found [500])
+  [ok] main-case dP is feasible and dP + 1 kW is infeasible in every month, f = [1.0, 0.5]
+  [ok] bisection equals the closed form min(f*flex + S - load), floored to 1 kW (condition 1 alone), every month
+  [ok] dP with endurance <= dP without, dP with rebound <= dP without, and dP(all conditions) <= each of the others, in every month and for f = [1.0, 0.5]
+  [ok] f = 0.5 never gives a larger dP than f = 1 (main case)
+  [ok] f x flex_h(f = 1) equals RQ1's f = 0.5 series (max difference 0.002 kW)
+  [ok] every run of the main case satisfies both endurance conditions (energy <= F_peak x E_season, length <= 4 h), every month, f = [1.0, 0.5]
+  [ok] flex + endurance dP (no rebound) equals an independent brute-force scan using hour-by-hour runs, every month, f = [1.0, 0.5]
+  [ok] E_SEASON_H very large and MAX_RUN_H = 24: dP equals endurance off (with rebound), every month and f
+  [ok] feasibility is monotone in dP (every dP below the result is feasible), main case, every month and f
+  [ok] dP_safe <= dP in every month (safe = the largest dP with all smaller values feasible)
+  [ok] SHARED_RECOVERY: dP with shared recovery <= dP with each run on its own (main case), every month and f
+  [ok] shared recovery, hand-made case (two runs of 80 kWh, recovery 88 kWh each, room 50 kWh before and 100 kWh after the second run): on its own feasible = True, shared feasible = False, with 200 kWh of room after the second run shared feasible = True
+  [ok] flex + rebound dP (shared recovery) equals an independent implementation that adds each run's recovery to the load before the next run is checked, every month and f
+  [ok] firm_flex_h <= the maximum actual flex of its hour type (month, hour of day, day type) in every hour
+  [ok] firm P10 <= firm median in every hour (P10 of firm_flex_h vs the median series)
+  [ok] FIRM_PCT = 100: firm dP >= actual dP in every month, with and without rebound (f = 1)
+  [ok] FIRM_PCT = 100: firm dP >= actual dP in every month, with and without rebound (f = 0.5)
+  [ok] endurance off and SHARED_RECOVERY off, with the 18:17 run's days off (public holidays only), reproduces its dP and dP with rebound exactly, every month and f
+  [ok] the three extra days off are among the days off used: 2025-06-20, 2025-12-24, 2025-12-31
+  [ok] sites named only 'Site X'
+  [ok] the pool holds 16 sites (found 16)
+  [ok] POOL_TIME = 'cet': meter clock confirmed by Öresundskraft (all meter data in CET)
+  [ok] no reference to the area grid series in the outputs
+  [ok] hand check Nov: 4 shaved hours, sum(load - T) = 4,026.8 kWh equals the table's 4,026.8 kWh, flex covers load - T in every hour, runs add up to the same energy
