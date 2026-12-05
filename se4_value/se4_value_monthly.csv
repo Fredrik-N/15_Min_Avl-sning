@@ -1,0 +1,14 @@
+﻿month;L_all_kW;L_top_kW;n_top_with_pool;L_min_kW;V_all_SEK;V_top_SEK;V_min_SEK;ratio;top_hours;top1_date;top1_hour;rebound_share_collide;VALUE_HOURS;TOP_N;F_SHARE;PERCENTILE;BLOCK_H;DAYS;POOL;P_SUB;REBOUND_FILE
+Jan;940,73;2234,12;10;1882,41;37629,0;89365,0;75296,0;2,375;10;2025-01-13;8,0;0,9;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Feb;747,63;2569,39;10;1959,78;29905,0;102776,0;78391,0;3,437;10;2025-02-18;7,0;0,3;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Mar;677,06;1550,43;10;1544,91;27082,0;62017,0;61796,0;2,29;10;2025-03-17;7,0;0,5;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Apr;580,85;1225,05;10;784,22;23234,0;49002,0;31369,0;2,109;10;2025-04-10;6,0;0,4;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+May;702,12;1289,61;10;1077,46;28085,0;51584,0;43098,0;1,837;10;2025-05-05;6,0;0,7;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Jun;807,88;1372,3;10;1369,92;32315,0;54892,0;54797,0;1,699;10;2025-06-10;12,0;0,9;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Jul;1071,9;2140,35;10;2030,95;42876,0;85614,0;81238,0;1,997;10;2025-07-02;11,0;0,8;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Aug;887,23;1857,41;10;1754,63;35489,0;74297,0;70185,0;2,094;10;2025-08-26;6,0;0,4;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Sep;892,72;1900,25;10;1883,82;35709,0;76010,0;75353,0;2,129;10;2025-09-24;6,0;0,4;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Oct;844,63;1706,03;10;1675,17;33785,0;68241,0;67007,0;2,02;10;2025-10-20;6,0;0,5;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Nov;853,53;2250,9;10;2110,84;34141,0;90036,0;84434,0;2,637;10;2025-11-20;17,0;0,6;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Dec;849,59;1809,64;10;782,48;33984,0;72385,0;31299,0;2,13;10;2025-12-30;17,0;0,5;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv
+Year;821,32;1825,46;120;1571,38;394234,0;876219,0;754264,0;2,223;120;;;;top_se4;10;1,0;P10;1;all;selected;40,0;rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv

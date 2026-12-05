@@ -1,0 +1,37 @@
+se4_value -- VALUE_HOURS=top_se4  TOP_N=10  (sensitivity [5, 10, 20])
+F_SHARE=1 (monthly table), f = 0.5 as year sums  PERCENTILE=P10  BLOCK_H=1  DAYS=all  POOL=selected (16 sites)  P_SUB=40 SEK/kW per month  POOL_TIME=cet
+Run 2026-12-05 17:26; same pool, base and clock as the v3 run (subscription_value.py, subscription_value_out\v3).
+
+Hand check
+  Jan: L_top = 2234.12 kW, 40 x 2234.12 = 89,365 SEK; table/CSV shows 89,365 SEK
+
+Result (f = 1, gross value, SEK per year)
+  V_all 394,234   V_top 876,219   V_min 754,264   (mean L_top / mean L_all = 2.22)
+  f = 0.5: V_all 197,117   V_top 438,109   V_min 377,132
+  TOP_N sensitivity (f = 1): N=5: V_top 961,341, V_min 929,057; N=10: V_top 876,219, V_min 754,264; N=20: V_top 804,579, V_min 663,608
+
+Assumptions
+  - The month's subscription peak falls in one of its 10 highest SE4 hours.
+  - The subscription is lowered by the pool's level in those hours (L_top: PERCENTILE over the hours; L_min: the lowest of them, i.e. delivery in every high-load hour).
+  - Gross value only: no payment to suppliers is subtracted (that is the break-even table), and the number of activations is not estimated.
+  - SE4 is used only for timing: which hours count. It is never scaled to MW.
+
+Limitations
+  - SE4 is a proxy for Öresundskraft's peak hours; their own peak hours may differ.
+  - One year (2025).
+  - The summer top hours fall around midday, when the solar panels lower the net load of the PV sites; the flexibility of the solar sites in those hours is a lower bound (June-August marked in the table).
+  - With TOP_N = 10, L_top rests on 10 values per month (L_min on the lowest of them).
+  - Rebound is estimated, not observed; the collision share in the CSV is shown beside the value and does not change it.
+
+Checks:
+  [FAILED] L_all and V_all match value_table.tex in all 12 months (as printed, f = 1); differ in ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  [ok] TOP_N = all hours of the month: L_top equals L_all (max difference 0.000000 kW; 0 pool hours without an SE4 value)
+  [ok] L_min <= L_top in every month
+  [ok] each month's top hours fall inside that month, cet clock (0 wrong)
+  [ok] V_top = 40 x L_top by hand (Jan: L_top = 2234.12 kW, 40 x 2234.12 = 89,365 SEK; table/CSV shows 89,365 SEK)
+  [ok] annual V = sum of monthly V (all, top, min)
+  [ok] sites named only 'Site X'
+  [ok] the pool holds 16 sites (found 16)
+  [ok] POOL_TIME = 'cet': meter clock confirmed by Öresundskraft (all meter data in CET)
+  [ok] rebound column read from rebound_events_f1_P10_1h_all_selected_psub40_allhours_D1_a0.1.csv (D = 1, ALPHA = 0.1); the value is not changed by it
+  [ok] no reference to the area grid series in the outputs
