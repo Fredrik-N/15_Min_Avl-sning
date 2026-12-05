@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\caption{Peak shaving against a scenario load with SE4's shape scaled to a 100\,MW peak (not Öresundskraft's load): the largest cut $\Delta P$ of each month's maximum that the pool can cover in every hour above the new limit, 1-hour blocks, all days, 16 sites, $f = 1$, without rebound except the second column. $V = p_{\mathrm{sub}}\Delta P$ with $p_{\mathrm{sub}} = 40$\,SEK/kW per month; net = $V$ minus the delivered energy at the price in the heading (SEK/MWh). Year: sums for hours, kWh and SEK, mean for kW, maximum for the longest run.}
+\label{tab:peak_shaving}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Month & $\Delta P$ & $\Delta P$ with rebound & Hours shaved & Longest run & Energy & $V$ & Net at 3\,300 & Net at 10\,000 \\
+ & (kW) & (kW) & & (h) & (kWh) & (SEK) & (SEK) & (SEK) \\
+\midrule
+Jan & 3\,274 & 1\,527 & 3 & 3 & 6\,485 & 130\,960 & 109\,558 & 66\,106 \\
+Feb & 2\,914 & 2\,044 & 6 & 2 & 15\,109 & 116\,560 & 66\,701 & $-$34\,528 \\
+Mar & 2\,104 & 2\,104 & 6 & 3 & 4\,294 & 84\,160 & 69\,989 & 41\,216 \\
+Apr & 1\,941 & 1\,941 & 6 & 2 & 6\,020 & 77\,640 & 57\,774 & 17\,439 \\
+May & 1\,077 & 1\,077 & 2 & 2 & 1\,202 & 43\,080 & 39\,112 & 31\,057 \\
+Jun$^{a}$ & 1\,932 & 1\,551 & 8 & 8 & 6\,262 & 77\,280 & 56\,616 & 14\,663 \\
+Jul$^{a}$ & 2\,391 & 980 & 26 & 8 & 22\,401 & 95\,640 & 21\,715 & $-$128\,374 \\
+Aug$^{a}$ & 1\,868 & 1\,868 & 18 & 4 & 11\,229 & 74\,720 & 37\,664 & $-$37\,571 \\
+Sep & 2\,694 & 2\,694 & 7 & 2 & 7\,124 & 107\,760 & 84\,251 & 36\,520 \\
+Oct & 2\,407 & 2\,407 & 10 & 3 & 13\,362 & 96\,280 & 52\,186 & $-$37\,337 \\
+Nov & 2\,266 & 2\,266 & 7 & 6 & 7\,704 & 90\,640 & 65\,218 & 13\,602 \\
+Dec & 2\,308 & 2\,308 & 3 & 3 & 3\,507 & 92\,320 & 80\,748 & 57\,254 \\
+\midrule
+Year & 2\,265 & 1\,897 & 102 & 8 & 104\,699 & 1\,087\,040 & 741\,533 & 40\,048 \\
+$f = 0.5$, year & 1\,142 & 1\,115 & 39 & 6 & 29\,309 & 548\,040 & 451\,320 & 254\,950 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^{a}$ June--August: lower bounds for the solar sites (SE4's highest hours fall at midday, when the solar panels lower the net load of the PV sites).
+\end{table}

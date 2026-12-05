@@ -1,0 +1,49 @@
+peak_shaving -- scenario load with SE4's shape, peak 100 MW (not Öresundskraft's load)
+F_SHARE=1, f = 0.5 beside  BLOCK_H=1  POOL=selected (16 sites)  P_SUB=40 SEK/kW per month  POOL_TIME=cet  C=[3300, 10000] SEK/MWh
+Rebound: ALPHA=0.1  MAX_RECOVERY_H=6  headroom = P99 of the pool's hourly load in the month  (as v3); sensitivity P_PEAK_MW = [50.0, 100.0, 200.0]
+Run 2026-12-05 17:49; same pool, base and clock as the v3 run.
+Hours with a load value but no pool flexibility value (counted as flex = 0): 0
+
+Hand check (Jan, the month with the highest V; f = 1): S_m = 100,000.0 kW, dP = 3,274 kW, T = 96,726.0 kW; shaved hours:
+    2025-01-13 07:00  load   99,052.3 kW  load - T  2,326.3 kW  flex  2,945.6 kW
+    2025-01-13 08:00  load  100,000.0 kW  load - T  3,274.0 kW  flex  3,274.3 kW
+    2025-01-13 09:00  load   97,611.1 kW  load - T    885.1 kW  flex  2,983.7 kW
+    sum = 6,485.4 kWh; V = 40 x 3,274 = 130,960 SEK
+
+Year value (f = 1, gross, SEK)
+  all hours, value_table.tex:                       394,234
+  top-10 SE4 hours, se4_value/ (upper bound):       876,219
+  peak shaving, no rebound:                       1,087,040  (dP mean 2,265 kW; 102 h; 104,699 kWh; net at 3,300: 741,533, at 10,000: 40,048)
+  peak shaving, with rebound:                       910,680  (dP mean 1,897 kW; 77 h; 73,381 kWh)
+  f = 0.5: no rebound 548,040; with rebound 535,040
+  Note: peak shaving gives MORE than the top-N value here. se4_value/ uses the P10 over the top hours, while dP is limited by f x flex in the hours that must be shaved (often the single peak hour), so the top-N value is not a strict upper bound.
+
+Assumptions
+  - The DSO's load has SE4's hourly shape and a 100 MW peak (SE4 scaled with the year's maximum, so the months keep their real differences).
+  - The DSO knows its peak hours in advance (perfect foresight): the result is an upper bound for the given load.
+  - The pool's actual 2025 flexibility in each hour is available.
+  - Payment per delivered MWh only (no payment for availability).
+  - Each shaved run is checked for rebound on its own.
+
+Limitations
+  - SE4 is a proxy for the DSO's load.
+  - A local load is likely peakier than the SE4 aggregate, which would mean fewer hours to shave; the SE4 shape is therefore probably on the conservative side, but this is not verified.
+  - One year (2025).
+  - Summer top hours fall at midday: a lower bound for the solar sites.
+  - Flex at f = 1 above the night base also contains non-refrigeration load in working hours.
+  - Rebound is estimated, not observed.
+
+Checks:
+  [ok] max(load_h) over 2025 = 100,000 kW exactly (found 100,000.000000)
+  [ok] flex_h = 0 in every hour: dP = 0 in every month
+  [ok] flex_h = 500 kW in every hour: dP = 500 in every month (found [500])
+  [ok] dP is feasible and dP + 1 kW is infeasible in every month, f = [1.0, 0.5]
+  [ok] bisection equals the closed form min(f*flex + S - load), floored to 1 kW, in every month
+  [ok] dP with rebound <= dP without, every month
+  [ok] f = 0.5 never gives a larger dP than f = 1 (with and without rebound)
+  [ok] f x flex_h(f = 1) equals RQ1's f = 0.5 series (max difference 0.002 kW)
+  [ok] hand check Jan: 3 shaved hours, sum(load - T) = 6,485.4 kWh equals the table's 6,485.4 kWh, flex covers load - T in every hour
+  [ok] sites named only 'Site X'
+  [ok] the pool holds 16 sites (found 16)
+  [ok] POOL_TIME = 'cet': meter clock confirmed by Öresundskraft (all meter data in CET)
+  [ok] no reference to the area grid series in the outputs
