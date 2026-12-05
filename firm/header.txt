@@ -1,0 +1,87 @@
+peak_shaving -- scenario load with SE4's shape, peak 100 MW (not Öresundskraft's load)
+FLEX_MODE=firm_hourly  FIRM_PCT=10  (sensitivity [50] and actual)  table basis: with rebound
+F_SHARE=1, f = 0.5 beside  BLOCK_H=1  POOL=selected (16 sites)  P_SUB=40 SEK/kW per month  POOL_TIME=cet  C=[3300, 10000] SEK/MWh
+Rebound: ALPHA=0.1  MAX_RECOVERY_H=6  headroom = P99 of the pool's hourly load in the month  (as v3); sensitivity P_PEAK_MW = [50.0, 100.0, 200.0]
+Run 2026-12-05 18:17; same pool, base and clock as the v3 run.
+Hours with a load value but no flexibility value in the rule used (counted as flex = 0): 0; hours with no ACTUAL pool value: 0
+
+Hand check (Sep, the month with the highest V; f = 1; dP with rebound): S_m = 62,505.6 kW, dP = 2,445 kW, T = 60,060.6 kW; shaved hours:
+    2025-09-24 06:00  load   62,505.6 kW  load - T  2,445.0 kW  flex used  2,445.5 kW  (actual  2,694.2)
+    2025-09-24 07:00  load   60,701.8 kW  load - T    641.2 kW  flex used  1,885.6 kW  (actual  1,883.8)
+    2025-09-25 06:00  load   61,712.8 kW  load - T  1,652.2 kW  flex used  2,445.5 kW  (actual  2,355.5)
+    2025-09-25 07:00  load   60,110.8 kW  load - T     50.2 kW  flex used  1,885.6 kW  (actual  1,902.1)
+    2025-09-26 06:00  load   60,149.4 kW  load - T     88.8 kW  flex used  2,445.5 kW  (actual  2,544.7)
+    2025-09-30 06:00  load   60,143.6 kW  load - T     83.0 kW  flex used  2,445.5 kW  (actual  2,717.4)
+    2025-09-30 07:00  load   60,481.2 kW  load - T    420.6 kW  flex used  1,885.6 kW  (actual  2,512.4)
+    sum = 5,381.0 kWh; V = 40 x 2,445 = 97,800 SEK
+
+Year value, f and basis as in the lines (gross SEK; P_PEAK = 100 MW)
+  all hours, value_table.tex:                       394,234
+  top-10 SE4 hours, se4_value/ (P10 over those hours):      876,219
+  actual flex (hindsight)      f = 1:  V no rebound  1,087,040 (dP mean 2,265 kW, 102 h,  104,699 kWh);  with rebound    910,680 (dP mean 1,897 kW,  77 h)
+  actual flex (hindsight)      f = 0.5:  V no rebound    548,040 (dP mean 1,142 kW,  39 h,   29,309 kWh);  with rebound    535,040 (dP mean 1,115 kW,  37 h)
+  firm P10 per hour            f = 1:  V no rebound    945,680 (dP mean 1,970 kW,  79 h,   73,465 kWh);  with rebound    834,080 (dP mean 1,738 kW,  70 h)
+  firm P10 per hour            f = 0.5:  V no rebound    475,320 (dP mean   990 kW,  35 h,   23,246 kWh);  with rebound    475,320 (dP mean   990 kW,  35 h)
+  firm P50 per hour            f = 1:  V no rebound  1,095,000 (dP mean 2,281 kW, 108 h,  104,887 kWh);  with rebound    930,960 (dP mean 1,940 kW,  83 h)
+  firm P50 per hour            f = 0.5:  V no rebound    549,680 (dP mean 1,145 kW,  39 h,   28,718 kWh);  with rebound    546,960 (dP mean 1,140 kW,  38 h)
+  main case (firm P10 per hour, with rebound): V 834,080; net at 3,300: 637,645, at 10,000: 238,822
+
+Days off 2025 used for the day types (Swedish public holidays); weekends are days off too:
+  Nyårsdagen 01 Jan, Trettondedag jul 06 Jan, Långfredagen 18 Apr, Påskdagen 20 Apr, Annandag påsk 21 Apr, Första maj 01 May, Kristi himmelsfärds dag 29 May, Sveriges nationaldag 06 Jun, Pingstdagen 08 Jun, Midsommardagen 21 Jun, Alla helgons dag 01 Nov, Juldagen 25 Dec, Annandag jul 26 Dec
+  Midsommarafton, julafton and nyårsafton are not public holidays and count as working days unless added in DAYS_OFF_EXTRA.
+
+Values behind each firm percentile (hours of the same month, hour of day and day type; 5 is the flag limit; full table in firm_flex_by_hour_type.csv):
+    Jan: working_day: 21-21 values; weekend_holiday: 10-10 values
+    Feb: working_day: 20-20 values; weekend_holiday: 8-8 values
+    Mar: working_day: 21-21 values; weekend_holiday: 10-10 values
+    Apr: working_day: 20-20 values; weekend_holiday: 10-10 values
+    May: working_day: 20-20 values; weekend_holiday: 11-11 values
+    Jun: working_day: 20-20 values; weekend_holiday: 10-10 values
+    Jul: working_day: 23-23 values; weekend_holiday: 8-8 values
+    Aug: working_day: 21-21 values; weekend_holiday: 10-10 values
+    Sep: working_day: 22-22 values; weekend_holiday: 8-8 values
+    Oct: working_day: 23-23 values; weekend_holiday: 8-8 values
+    Nov: working_day: 20-20 values; weekend_holiday: 10-10 values
+    Dec: working_day: 21-21 values; weekend_holiday: 10-10 values
+  No hour type rests on fewer than 5 values.
+  The firm level is estimated from the same month it is used in (a within-month estimate, not a forecast).
+  Hours where the pool has no actual value still get the firm value of their hour type (computed from the other hours of the type).
+
+Expected saving (optional; overrun costs 2 x P_SUB = 80 SEK per kW; binding hour type = hour of day and day type of the month's peak; actual flex values of that type; expected_saving_monthly.csv):
+  f = 1: maximum at the median (within 10 kW) in 10 of 12 months; opt share of values below it: 0.45-0.52; year sum of the maximum 1,005,215 SEK, at P10 938,150, at the median 1,005,260
+  f = 0.5: maximum at the median (within 10 kW) in 11 of 12 months; opt share of values below it: 0.45-0.55; year sum of the maximum 502,581 SEK, at P10 469,075, at the median 502,630
+
+Assumptions
+  - The DSO's load has SE4's hourly shape and a 100 MW peak (SE4 scaled with the year's maximum, so the months keep their real differences).
+  - The DSO knows its peak hours in advance (perfect foresight): the result is an upper bound for the given load.
+  - The pool can count on the firm flexibility of the hour type (P10 of the same hour of day and day type in the month); the actual hour-by-hour flexibility is the hindsight upper bound.
+  - Payment per delivered MWh only (no payment for availability).
+  - Each shaved run is checked for rebound on its own.
+
+Limitations
+  - SE4 is a proxy for the DSO's load.
+  - A local load is likely peakier than the SE4 aggregate, which would mean fewer hours to shave; the SE4 shape is therefore probably on the conservative side, but this is not verified.
+  - One year (2025).
+  - Summer top hours fall at midday: a lower bound for the solar sites.
+  - Flex at f = 1 above the night base also contains non-refrigeration load in working hours.
+  - Rebound is estimated, not observed.
+
+Checks:
+  [ok] max(load_h) over 2025 = 100,000 kW exactly (found 100,000.000000)
+  [ok] flex_h = 0 in every hour: dP = 0 in every month
+  [ok] flex_h = 500 kW in every hour: dP = 500 in every month (found [500])
+  [ok] dP is feasible and dP + 1 kW is infeasible in every month, f = [1.0, 0.5]
+  [ok] bisection equals the closed form min(f*flex + S - load), floored to 1 kW, in every month
+  [ok] dP with rebound <= dP without, every month
+  [ok] f = 0.5 never gives a larger dP than f = 1 (with and without rebound)
+  [ok] f x flex_h(f = 1) equals RQ1's f = 0.5 series (max difference 0.002 kW)
+  [ok] firm_flex_h <= the maximum actual flex of its hour type (month, hour of day, day type) in every hour
+  [ok] firm P10 <= firm median in every hour
+  [ok] FIRM_PCT = 100: firm dP >= actual dP in every month, with and without rebound (f = 1)
+  [ok] FIRM_PCT = 100: firm dP >= actual dP in every month, with and without rebound (f = 0.5)
+  [ok] hand check Sep: 7 shaved hours, sum(load - T) = 5,381.0 kWh equals the table's 5,381.0 kWh, flex covers load - T in every hour
+  [ok] sites named only 'Site X'
+  [ok] the pool holds 16 sites (found 16)
+  [ok] POOL_TIME = 'cet': meter clock confirmed by Öresundskraft (all meter data in CET)
+  [ok] expected saving: the grid maximum (10 kW steps) is >= the value at the grid point nearest the P10 and the median level, every month (the exact P10/median values are also in the csv; they are not on the grid and may lie a little above the grid maximum)
+  [ok] no reference to the area grid series in the outputs
